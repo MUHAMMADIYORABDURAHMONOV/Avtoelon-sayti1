@@ -1,0 +1,68 @@
+/* =========================================
+   AVTOELON - RESPONSIVE DIZAYN QOIDALARI
+   Telefon, Planshet va Kompyuter moslashuvi
+========================================= */
+
+@media (max-width: 991.98px) {
+    .avto-navbar .navbar-collapse {
+        background-color: var(--bg-card);
+        padding: 16px;
+        border-radius: 14px;
+        margin-top: 12px;
+        border: 1px solid var(--border-color);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .nav-actions {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .hero-section {
+        min-height: auto;
+        text-align: center;
+    }
+
+    .hero-section .d-flex.flex-wrap {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .hero-section h1.display-4 {
+        font-size: 2rem;
+    }
+
+    .car-carousel-wrapper,
+    .car-carousel-wrapper .carousel-item img {
+        height: 200px;
+    }
+
+    .car-price-tag {
+        font-size: 1.2rem;
+    }
+
+    .sell-card {
+        padding: 20px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .brand-text {
+        font-size: 1.25rem;
+    }
+
+    .car-specs-grid {
+        grid-template-columns: 1fr 1fr;
+        font-size: 0.78rem;
+    }
+
+    .card-footer-buttons {
+        flex-direction: column;
+    }
+
+    .card-footer-buttons .btn {
+        width: 100%;
+    }
+}

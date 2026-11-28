@@ -1,0 +1,465 @@
+/* =========================================
+   AVTOELON - ASOSIY DIZAYN VA RANG TIZIMI
+   Ranglar: Oq (#FFFFFF), Qora (#0F1115), Qizil (#E11D48)
+========================================= */
+
+:root {
+    --bg-body: #F5F6F8;
+    --bg-card: #FFFFFF;
+    --bg-navbar: rgba(255, 255, 255, 0.95);
+    --bg-input: #F8F9FA;
+    --text-main: #111827;
+    --text-muted: #6B7280;
+    --border-color: #E5E7EB;
+    --primary-red: #E11D48;
+    --primary-red-hover: #BE123C;
+    --dark-black: #0F1115;
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="dark"] {
+    --bg-body: #0B0D11;
+    --bg-card: #161A22;
+    --bg-navbar: rgba(22, 26, 34, 0.95);
+    --bg-input: #1F2430;
+    --text-main: #F3F4F6;
+    --text-muted: #9CA3AF;
+    --border-color: #2A303C;
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+* {
+    box-sizing: border-box;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+.fw-extrabold {
+    font-weight: 800;
+}
+
+/* NAVBAR */
+.avto-navbar {
+    background-color: var(--bg-navbar);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 12px 0;
+}
+
+.brand-badge {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, var(--primary-red), #9F1239);
+    color: #fff;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+}
+
+.brand-text {
+    font-weight: 800;
+    font-size: 1.45rem;
+    letter-spacing: -0.5px;
+    color: var(--text-main);
+}
+
+.avto-navbar .nav-link {
+    font-weight: 600;
+    color: var(--text-main);
+    padding: 8px 14px;
+    border-radius: 8px;
+}
+
+.avto-navbar .nav-link:hover,
+.avto-navbar .nav-link.active {
+    color: var(--primary-red);
+    background-color: rgba(225, 29, 72, 0.08);
+}
+
+.custom-toggler {
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.btn-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-icon:hover {
+    border-color: var(--primary-red);
+    color: var(--primary-red);
+}
+
+.badge-counter {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background-color: var(--primary-red);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* TUGMALAR */
+.btn-danger-custom {
+    background-color: var(--primary-red);
+    border-color: var(--primary-red);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-danger-custom:hover {
+    background-color: var(--primary-red-hover);
+    border-color: var(--primary-red-hover);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(225, 29, 72, 0.35);
+}
+
+.btn-outline-custom {
+    border: 1.5px solid var(--border-color);
+    color: var(--text-main);
+    font-weight: 600;
+    border-radius: 10px;
+}
+
+.btn-outline-custom:hover {
+    border-color: var(--primary-red);
+    color: var(--primary-red);
+}
+
+.user-pill {
+    background-color: rgba(225, 29, 72, 0.12);
+    color: var(--primary-red);
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+/* HERO SECTION */
+.hero-section {
+    position: relative;
+    background: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    min-height: 580px;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(95deg, rgba(15, 17, 21, 0.94) 0%, rgba(15, 17, 21, 0.82) 55%, rgba(225, 29, 72, 0.25) 100%);
+}
+
+.hero-tag {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.quick-search-card {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+/* INPUTLAR VA FILTERLAR */
+.filter-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+}
+
+.custom-input {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    border-radius: 10px;
+    font-size: 0.92rem;
+}
+
+.custom-input:focus {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border-color: var(--primary-red);
+    box-shadow: 0 0 0 0.2rem rgba(225, 29, 72, 0.18);
+}
+
+.input-group-text {
+    border-color: var(--border-color);
+    color: var(--text-muted);
+}
+
+/* AVTOMOBIL KARTOCHKASI (CARD) */
+.car-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.car-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(225, 29, 72, 0.45);
+}
+
+/* Card Carousel */
+.car-carousel-wrapper {
+    position: relative;
+    height: 220px;
+    background-color: #111;
+    overflow: hidden;
+}
+
+.car-carousel-wrapper .carousel-item img {
+    height: 220px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.car-badge-top {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 5;
+    display: flex;
+    gap: 6px;
+}
+
+.car-actions-top {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.card-floating-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(15, 17, 21, 0.72);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.card-floating-btn:hover,
+.card-floating-btn.active {
+    background: var(--primary-red);
+    color: #fff;
+    transform: scale(1.08);
+}
+
+.photo-counter-badge {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    z-index: 5;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    font-size: 0.72rem;
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+
+.car-price-tag {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--primary-red);
+}
+
+.car-specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    background-color: var(--bg-input);
+    padding: 10px 12px;
+    border-radius: 10px;
+}
+
+.car-spec-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.car-spec-item i {
+    color: var(--primary-red);
+    font-size: 0.9rem;
+}
+
+.paint-badge-clean {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: #10B981;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+}
+
+.paint-badge-warn {
+    background-color: rgba(245, 158, 11, 0.15);
+    color: #F59E0B;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+}
+
+/* MASHINA SOTISH BO'LIMI */
+.sell-section {
+    background: linear-gradient(180deg, transparent 0%, rgba(225, 29, 72, 0.04) 50%, transparent 100%);
+}
+
+.sell-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+}
+
+.upload-zone {
+    border: 2px dashed var(--border-color);
+    background-color: var(--bg-input);
+    transition: border-color 0.2s ease;
+}
+
+.upload-zone:hover {
+    border-color: var(--primary-red);
+}
+
+.preview-thumb {
+    width: 85px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid var(--primary-red);
+}
+
+/* BIZ HAQIMIZDA */
+.feature-mini-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+}
+
+.about-banner {
+    background: linear-gradient(135deg, #0F1115 0%, #1E222D 100%);
+    border-left: 5px solid var(--primary-red);
+}
+
+/* MODALLAR */
+.custom-modal {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+}
+
+.custom-modal .btn-close {
+    filter: invert(var(--close-invert, 0));
+}
+
+[data-theme="dark"] .custom-modal .btn-close {
+    filter: invert(1);
+}
+
+.selected-car-summary {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+}
+
+/* FOOTER */
+.avto-footer {
+    background-color: var(--dark-black);
+    color: #fff;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: var(--primary-red);
+    padding-left: 4px;
+}
+
+.social-link {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.social-link:hover {
+    background-color: var(--primary-red);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* Animatsiya */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-animate {
+    animation: fadeUp 0.7s ease forwards;
+}
